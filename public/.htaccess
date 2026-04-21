@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Redirect trailing slash except for root
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# Route everything that isn't an existing file/dir through index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Deny dotfiles
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

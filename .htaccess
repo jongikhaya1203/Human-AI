@@ -1,0 +1,7 @@
+# If Apache is pointed at humanAI/ (not humanAI/public/), send users to public/
+# via an external redirect so the URL bar + generated links stay consistent.
+RewriteEngine On
+RewriteBase /humanAI/
+RewriteRule ^$        /humanAI/public/ [L,R=301]
+RewriteCond %{REQUEST_URI} !^/humanAI/public/
+RewriteRule ^(.*)$    /humanAI/public/$1 [L,R=301]
