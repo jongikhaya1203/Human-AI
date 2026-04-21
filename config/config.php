@@ -26,8 +26,9 @@ return [
     'llm' => [
         'provider' => Env::get('LLM_PROVIDER', 'openai'),
         'model'    => Env::get('LLM_MODEL', 'gpt-4o-mini'),
-        'openai_key'    => Env::get('OPENAI_API_KEY', ''),
-        'anthropic_key' => Env::get('ANTHROPIC_API_KEY', ''),
+        'openai_key'      => Env::get('OPENAI_API_KEY', ''),
+        'openai_base_url' => Env::get('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+        'anthropic_key'   => Env::get('ANTHROPIC_API_KEY', ''),
     ],
     'citations' => [
         'crossref_mailto' => Env::get('CROSSREF_MAILTO', ''),

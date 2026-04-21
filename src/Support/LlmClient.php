@@ -45,16 +45,21 @@ final class LlmClient
         if ($key === '') {
             throw new \RuntimeException('OPENAI_API_KEY is not set in .env');
         }
-        $res = Http::postJson('https://api.openai.com/v1/chat/completions', [
+        $base = rtrim((string) App::config('llm.openai_base_url', 'https://api.openai.com/v1'), '/');
+        $headers = ['Authorization' => 'Bearer ' . $key];
+        // OpenRouter asks integrators to identify themselves (optional but recommended).
+        if (str_contains($base, 'openrouter.ai')) {
+            $headers['HTTP-Referer'] = (string) App::config('app.url', 'http://localhost');
+            $headers['X-Title']      = (string) App::config('app.name', 'Human AI');
+        }
+        $res = Http::postJson($base . '/chat/completions', [
             'model'       => $model,
             'temperature' => $temp,
             'messages'    => [
                 ['role' => 'system', 'content' => $system],
                 ['role' => 'user',   'content' => $user],
             ],
-        ], [
-            'Authorization' => 'Bearer ' . $key,
-        ], 120);
+        ], $headers, 120);
 
         if ($res['status'] >= 300 || !$res['json']) {
             throw new \RuntimeException('OpenAI error: HTTP ' . $res['status'] . ' ' . substr($res['body'], 0, 500));
